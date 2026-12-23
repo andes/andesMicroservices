@@ -3,6 +3,7 @@ import { organizacionId } from '../config.private';
 import { sisaVacunas } from '../service/nomivacWSsisa';
 import { userScheduler } from './../config.private';
 import { msCDANomivacLog } from './../logger/nomivacCDALog';
+import { cleanVacunas } from '../service/nomivacCDA';
 const log = msCDANomivacLog.startTrace();
 
 /**
@@ -16,6 +17,7 @@ export async function getVacunas(paciente) {
         try {
             const listado_vacunas: any = await sisaVacunas(paciente);
             if (listado_vacunas && listado_vacunas.aplicacionesVacunasCiudadano) {
+                await cleanVacunas(paciente);
                 let promesas = [];
                 const vacunas = listado_vacunas.aplicacionesVacunasCiudadano.aplicacionVacunaCiudadano;
                 for (let i = 0; i < vacunas.length; i++) {
